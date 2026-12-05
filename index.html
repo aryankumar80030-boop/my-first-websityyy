@@ -6,37 +6,42 @@
   <title>AlphaPay</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: #181818; display: flex; justify-content: center; min-height: 100vh; color: #e6e6e6; }
-    .screen { width: 100%; max-width: 420px; background: #222222; padding: 54px 26px 36px; display: flex; flex-direction: column; align-items: center; position: relative; min-height: 100vh; }
+    body { margin: 0; background: #141414; display: flex; justify-content: center; min-height: 100vh; color: #e6e6e6; }
+    .screen { width: 100%; max-width: 420px; background: #1c1c1c; padding: 58px 24px 36px; display: flex; flex-direction: column; align-items: center; position: relative; min-height: 100vh; }
 
+    /* Exact Logo Box Size & Fit */
     .logo-card {
-      width: 156px;
-      height: 156px;
+      width: 172px;
+      height: 172px;
       background: #ffffff;
       border-radius: 26px;
-      box-shadow: 0 10px 28px rgba(0,0,0,.45);
+      box-shadow: 0 10px 26px rgba(0,0,0,.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 48px;
+      margin-bottom: 46px;
       overflow: hidden;
-      position: relative;
     }
-    .logo-card svg { width: 100%; height: 100%; display: block; }
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
     .form-area { width: 100%; }
     .pill-input {
       width: 100%;
-      height: 54px;
-      background: #424242;
-      border: 1px solid #4e4e4e;
+      height: 56px;
+      background: #3d3d3d;
+      border: 1px solid #494949;
       border-radius: 999px;
       padding: 0 20px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 15px;
       margin-bottom: 18px;
-      box-shadow: 0 3px 10px rgba(0,0,0,.22);
+      box-shadow: 0 3px 10px rgba(0,0,0,.25);
     }
     .pill-input svg { width: 22px; height: 22px; flex-shrink: 0; color: #9c9c9c; }
     .pill-input input {
@@ -46,41 +51,39 @@
       font-size: 16px;
       color: #f3f3f3;
       background: transparent;
-      letter-spacing: 0.4px;
     }
-    .pill-input input::placeholder { color: #9c9c9c; }
+    .pill-input input::placeholder { color: #a3a3a3; }
     .pin-masked { -webkit-text-security: disc; text-security: disc; letter-spacing: 2px; }
 
     .row-between {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 2px 10px;
-      margin-bottom: 22px;
-      font-size: 14.5px;
+      padding: 4px 10px;
+      margin-bottom: 24px;
+      font-size: 15px;
     }
     .register-link { color: #d8d8d8; text-decoration: underline; font-weight: 500; }
 
     .radio-label {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       color: #e0e0e0;
-      font-size: 14.5px;
+      font-size: 15px;
       cursor: pointer;
       user-select: none;
     }
     .radio-circle {
-      width: 19px;
-      height: 19px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      border: 1.8px solid #e6e6e6;
+      border: 1.8px solid #d4d4d4;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       background: transparent;
       flex-shrink: 0;
-      transition: all .15s ease;
     }
     .radio-circle.checked {
       border-color: #2f80ed;
@@ -102,31 +105,29 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: #222222;
+      background: #1c1c1c;
     }
 
     .agree-row {
       display: flex;
       justify-content: center;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
-    .agree-row span { color: #d8d8d8; font-size: 14px; }
+    .agree-row span { color: #d8d8d8; font-size: 14.5px; }
     .agree-row a { color: #4a90e2; text-decoration: underline; }
 
     .signin-btn {
       width: 100%;
-      height: 52px;
+      height: 54px;
       border: none;
       border-radius: 999px;
       background: #efe2c0;
       color: #222222;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 4px 14px rgba(0,0,0,.35);
-      transition: transform .08s ease, background .15s ease;
     }
-    .signin-btn:hover { background: #f6ebd0; }
     .signin-btn:active { transform: scale(.99); }
 
     .forgot-wrap {
@@ -136,7 +137,7 @@
     }
     .forgot-link {
       color: #d8d8d8;
-      font-size: 14px;
+      font-size: 14.5px;
       text-decoration: underline;
     }
 
@@ -149,7 +150,7 @@
       pointer-events: none;
     }
 
-    /* OTP Modal (Dark Theme) */
+    /* OTP Modal */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 9999; }
     .modal-backdrop.open { display: flex; }
     .modal-card { width: 100%; max-width: 375px; background: #2a2a2a; border: 1px solid #3c3c3c; border-radius: 26px; padding: 26px 22px 24px; box-shadow: 0 14px 36px rgba(0,0,0,.55); color: #f0f0f0; }
@@ -162,42 +163,22 @@
     .otp-pill svg { width: 21px; height: 21px; color: #efe2c0; flex-shrink: 0; }
     .otp-pill input { border: none; outline: none; width: 100%; font-size: 15.5px; color: #fff; background: transparent; min-width: 0; }
     .otp-pill input::placeholder { color: #9c9c9c; }
-    .send-pill-btn { height: 40px; min-width: 96px; padding: 0 18px; border: none; border-radius: 999px; background: #efe2c0; color: #222; font-size: 15px; font-weight: 700; cursor: pointer; flex-shrink: 0; transition: background .2s ease; }
+    .send-pill-btn { height: 40px; min-width: 96px; padding: 0 18px; border: none; border-radius: 999px; background: #efe2c0; color: #222; font-size: 15px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
     .send-pill-btn.counting { background: #666; color: #ddd; cursor: not-allowed; }
     .confirm-btn { width: 100%; height: 52px; border: none; border-radius: 999px; background: #efe2c0; color: #222; font-size: 17px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
   <div class="screen">
-    <!-- AlphaPay Logo -->
-    <div class="logo-card" title="AlphaPay">
-      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AlphaPay">
-        <rect width="200" height="200" fill="#ffffff" />
-        <!-- Red stylized 'a' mark -->
-        <path
-          d="M108 42 C82 42 64 58 64 80 C64 100 79 112 98 112 C110 112 119 107 124 100 L124 110 L141 110 L141 68 C141 51 127 42 108 42 Z M102 96 C90 96 82 89 82 79 C82 68 90 60 102 60 C114 60 123 68 123 79 C123 89 114 96 102 96 Z"
-          fill="#e62822"
-        />
-        <!-- Red dot top-right -->
-        <circle cx="144" cy="36" r="9.5" fill="#e62822" />
-        <!-- AlphaPay text -->
-        <text
-          x="100"
-          y="138"
-          text-anchor="middle"
-          fill="#1f1f1f"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-          font-size="25"
-          font-weight="800"
-          font-style="italic"
-          letter-spacing="-0.6"
-        >AlphaPay</text>
-        <!-- Bottom curved red wave -->
-        <path
-          d="M0 144 Q100 172 200 144 L200 200 L0 200 Z"
-          fill="#e62822"
-        />
-      </svg>
+    <!-- Uploaded Logo Image -->
+    <div class="logo-card">
+      <img
+        id="alphaLogo"
+        src="./alphapay-logo.jpg"
+        alt="AlphaPay"
+        class="logo-img"
+        onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/aryankumar80030-boop/my-first-websityyy/main/alphapay-logo.jpg';}"
+      />
     </div>
 
     <div class="form-area">
